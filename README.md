@@ -2,6 +2,10 @@
 
 A browser-based visual editor for creating, previewing and saving responsive page layouts. It runs entirely in the browser.
 
+## Preview
+
+![Drag-and-Drop Builder with the block palette on the left, an empty canvas in the center and the Properties panel on the right](docs/images/builder-preview.png)
+
 ## Run locally
 
 Use **Node.js 24.15.0** and **npm 11.12.1** to match the verified environment. From the directory containing `package.json`, run
