@@ -1,0 +1,88 @@
+.properties .editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding: 18px 0;
+}
+.editor label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #434960;
+}
+.editor :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  margin-top: 6px;
+  border: 1px solid #d8dce9;
+  border-radius: 8px;
+  font: 400 13px/18px system-ui, sans-serif;
+  color: #202438;
+  background: white;
+}
+.editor textarea { resize: vertical; min-height: 72px }
+.editor :is(input, textarea, select):focus {
+  outline: 3px solid #6946e91a;
+  border-color: var(--accent);
+}
+.editor .color-control, .editor .dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.editor .color-control { grid-template-columns: 38px minmax(0, 1fr) }
+.editor input[type=color] { height: 38px; padding: 4px; cursor: pointer }
+.editor input[type=color]::-webkit-color-swatch-wrapper { padding: 0 }
+.editor input[type=color]::-webkit-color-swatch { border: 1px solid #0001; border-radius: 4px }
+.editor input[aria-invalid=true] { border-color: #c1374c }
+.editor small { display: block; color: #ad263a; margin-top: 5px; font-size: 12px }
+@media (min-width: 661px) and (max-width: 850px) {
+  .editor .dimensions { grid-template-columns: 1fr }
+}
+@media (max-width: 660px) {
+  .builder aside.properties {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    max-height: 38dvh;
+    padding-inline: 14px;
+    align-items: center;
+  }
+  .properties .editor { grid-column: 1/-1; margin-top: 8px; padding-top: 12px; gap: 12px }
+}
+.selection .toggle-editor { gap: 6px; font-weight: 600 }
+.toggle-editor[aria-expanded=false] > svg { transform: rotate(-90deg) }
+.position { display: flex; align-items: center; gap: 4px; margin-top: 14px }
+.position span { color: var(--quiet); font-size: 13px; margin-right: auto }
+.position button { width: 36px; height: 36px; border: 1px solid #ccd1df }
+.position button:enabled:hover, .toggle-editor:hover { background: #f3f1ff; color: var(--accent) }
+.editor :is(input, textarea, select) { border-color: #8892a6 }
+.editor input::placeholder { color: #616d84 }
+@media (max-width: 660px) {
+  .builder aside.properties { padding: 8px 14px; border-top: 1px solid var(--line) }
+  .properties #editor { grid-column: 1/-1; min-width: 0 }
+  .properties .position { margin: 6px 0 }
+  .properties .selection { gap: 5px }
+  .selection .symbol { display: none }
+  .editor :is(input,textarea,select) { font-size: 16px; min-height: 42px }
+}
+
+.editor .style-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 16px 0 0;
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.style-fields legend {
+  padding: 0 10px 0 0;
+  color: #282e43;
+  font-size: 13px;
+  font-weight: 650;
+}
