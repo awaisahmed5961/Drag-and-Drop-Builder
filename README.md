@@ -4,7 +4,7 @@ A browser-based visual editor for creating, previewing and saving responsive pag
 
 ## Preview
 
-![Drag-and-Drop Builder with the block palette on the left, an empty canvas in the center and the Properties panel on the right](docs/images/builder-preview.png)
+![Drag-and-Drop Builder editing a travel page with Bali, Thailand and Paris in three columns and the selected button’s properties on the right](docs/images/builder-preview.png)
 
 ## Technology overview
 
