@@ -37,9 +37,18 @@ export const shadow = z.enum(['none', 'soft', 'medium', 'strong'])
 export const fontWeight = z.enum(['regular', 'medium', 'semibold', 'bold'])
 export const objectPosition = z.enum(['center', 'top', 'bottom', 'left', 'right'])
 
+// A single value links all sides. Tuples follow CSS shorthand order.
+function fourSides(range: { min: number; max: number }) {
+  const px = pixels(range)
+  return z.union([px, z.tuple([px, px, px, px])])
+}
+
+const pad = pixels(limits.padding)
+const axisPadding = z.union([pad, z.tuple([pad, pad])])
+
 export const appearance = z.strictObject({
-  borderRadius: pixels(limits.borderRadius).default(8),
-  borderWidth: pixels(limits.borderWidth).default(0),
+  borderRadius: fourSides(limits.borderRadius).default(8),
+  borderWidth: fourSides(limits.borderWidth).default(0),
   borderStyle: borderStyle.default('solid'),
   borderColor: colors.default('#202438'),
   shadow: shadow.default('none'),
@@ -55,7 +64,7 @@ export const textProps = z.strictObject({
 
 export const imageProps = z.strictObject({
   ...appearance.shape,
-  borderRadius: pixels(limits.borderRadius).default(0),
+  borderRadius: fourSides(limits.borderRadius).default(0),
   align: alignment.default('left'),
   objectPosition: objectPosition.default('center'),
   src: webAddress,
@@ -68,8 +77,8 @@ export const buttonProps = z.strictObject({
   ...appearance.shape,
   fontWeight: fontWeight.default('semibold'),
   fontSize: pixels(limits.fontSize).default(13),
-  paddingX: pixels(limits.padding).default(16),
-  paddingY: pixels(limits.padding).default(9),
+  paddingX: axisPadding.default(16),
+  paddingY: axisPadding.default(9),
   label: z.string().max(lengths.label),
   href: webAddress,
   backgroundColor: colors.default('#6946e9'),
@@ -79,12 +88,12 @@ export const buttonProps = z.strictObject({
 
 export const containerProps = z.strictObject({
   ...appearance.shape,
-  borderWidth: pixels(limits.borderWidth).default(1),
+  borderWidth: fourSides(limits.borderWidth).default(1),
   borderStyle: borderStyle.default('dashed'),
   borderColor: colors.default('#bec2d2'),
   direction: z.enum(['row', 'column']),
   backgroundColor: colors.default('#ffffff'),
-  padding: pixels(limits.padding).default(24),
+  padding: fourSides(limits.padding).default(24),
   ...dimensions,
 })
 

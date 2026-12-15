@@ -408,7 +408,7 @@
 .column-slot .image-content { padding: 10px 4px; font-size: 12px }
 .properties .parent-link { grid-column: 1/-1; color: var(--accent); font-size: 13px; margin-top: 8px }
 .editor summary { font-size: 13px; color: var(--quiet); cursor: pointer }
-.editor details label { margin-top: 10px }
+.editor details:not(.property-group) label { margin-top: 10px }
 @media (max-width: 660px) {
   .properties:has(.parent-link) h2 { display: none }
   .properties .parent-link { grid-column: 1; margin: 0; justify-self: start }

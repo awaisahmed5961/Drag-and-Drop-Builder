@@ -146,10 +146,19 @@ it('preserves original styling defaults for version 1 documents and round-trips 
 })
 
 it.each([
+  { borderRadius: [0, 0, 0, -1] }, { borderWidth: [1, 2, 3] }, { paddingX: [12, 257] },
   { borderWidth: 25 }, { borderRadius: -2 }, { borderStyle: 'inherit' }, { borderColor: 'var(--unsafe)' },
   { shadow: 'url(https://example.org)' }, { paddingX: 257 }, { fontWeight: 'other' },
 ])('rejects invalid button styling %#', patch => {
   expect(() => validateLayout({ version: 1, blocks: [
     { id: 'cta', type: 'button', parentId: null, props: { label: 'Go', href: '', ...patch } },
   ] })).toThrow(LayoutError)
+})
+
+it('round trips independent corners, borders and padding', () => {
+  const layout = validateLayout({ version: 1, blocks: [{
+    id: 'custom', parentId: null, type: 'button',
+    props: { label: 'Go', href: '', borderRadius: [8, 12, 0, 6], borderWidth: [0, 1, 2, 3], paddingX: [8, 24] },
+  }] })
+  expect(deserializeLayout(serializeLayout(layout))).toEqual(layout)
 })

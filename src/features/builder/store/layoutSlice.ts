@@ -1,3 +1,4 @@
+import { shallowEqual } from 'react-redux'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { Block, BlockId, BlockMove, BlockUpdate, Layout } from '../types'
 import { canPlace, subtreeIds } from '../utils/hierarchy'
@@ -38,7 +39,11 @@ const layoutSlice = createSlice({
         })
         if (result.success && result.data.type === 'columns' && result.data.props.count === '2' &&
             blocks.some(child => child.parentId === block.id && child.column === 3)) return
-        if (result.success) Object.assign(block.props, result.data.props)
+        if (!result.success) return
+        // Zod clones tuples during validation. Keep unchanged values shared.
+        for (const [key, value] of Object.entries(result.data.props)) {
+          if (!shallowEqual(Reflect.get(block.props, key), value)) Reflect.set(block.props, key, value)
+        }
       },
     },
     deleteBlock(state, { payload: id }: PayloadAction<BlockId>) {

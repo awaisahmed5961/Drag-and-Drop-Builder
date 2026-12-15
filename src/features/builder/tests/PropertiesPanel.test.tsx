@@ -158,3 +158,45 @@ it('supports removing the default container border and changing its radius', () 
   expect(screen.queryByLabelText('Border style')).toBeNull()
   expect(screen.getByText('Empty container')).toHaveStyle({ borderWidth: '0px', borderRadius: '20px' })
 })
+
+it('edits image corners independently and restores separate values on undo', async () => {
+  const { user, props } = setup('image')
+  edit('Image URL', '/photo.png')
+  edit('Border radius (px)', '8')
+  await user.click(screen.getByRole('button', { name: 'Unlink border radius' }))
+  edit('Top right radius (px)', '18')
+  edit('Bottom left radius (px)', '28')
+  edit('Bottom right radius (px)', '1025')
+  expect(props()).toMatchObject({ borderRadius: [8, 18, 8, 28] })
+  expect(document.querySelector('.image-frame img')).toHaveStyle({ borderRadius: '8px 18px 8px 28px' })
+  await user.click(screen.getByRole('button', { name: 'Link border radius' }))
+  expect(props()).toMatchObject({ borderRadius: 8 })
+  await user.click(screen.getByRole('button', { name: 'Undo' }))
+  expect(screen.getByLabelText('Bottom left radius (px)')).toHaveValue('28')
+})
+
+it('preserves button padding on unlink and renders separate sides in preview', async () => {
+  const { user, props } = setup('button')
+  edit('URL', '/start')
+  await user.click(screen.getByRole('button', { name: 'Unlink padding' }))
+  expect(props()).toMatchObject({ paddingX: [16, 16], paddingY: [9, 9] })
+  edit('Right padding (px)', '32')
+  edit('Top padding (px)', '4')
+  await user.click(screen.getByRole('button', { name: 'Preview' }))
+  expect(screen.getByRole('link', { name: 'Click me' })).toHaveStyle({
+    paddingInline: '16px 32px', paddingBlock: '4px 9px',
+  })
+})
+
+it('collapses sections independently and applies separate container sides', async () => {
+  const { user } = setup('container')
+  await user.click(screen.getByText('Fill'))
+  expect(screen.getByText('Fill').closest('details')).not.toHaveAttribute('open')
+  await user.click(screen.getByRole('button', { name: 'Unlink border width' }))
+  await user.click(screen.getByRole('button', { name: 'Unlink padding' }))
+  edit('Left border width (px)', '5')
+  edit('Bottom padding (px)', '12')
+  expect(screen.getByText('Empty container')).toHaveStyle({
+    borderWidth: '1px 1px 1px 5px', padding: '24px 24px 12px 24px',
+  })
+})

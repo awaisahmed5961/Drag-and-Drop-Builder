@@ -69,7 +69,7 @@ export function ColorField({ label, value, onChange }: Field<string>) {
 type PixelProps = (Field<number> & { kind: Exclude<keyof typeof limits, 'dimension'> }) |
   (Field<number | null> & { kind: 'dimension' })
 
-export function PixelField(props: PixelProps) {
+export function PixelField(props: PixelProps & { compactLabel?: string }) {
   const { min, max } = limits[props.kind]
   const draft = useDraft(String(props.value ?? ''), raw => {
     if (raw === '' && props.kind === 'dimension') {
@@ -83,8 +83,9 @@ export function PixelField(props: PixelProps) {
   })
   return (
     <div>
-      <label>{props.label} (px)
-        <input {...draft.input} inputMode="numeric" placeholder={props.kind === 'dimension' ? 'Auto' : ''} />
+      <label>{props.compactLabel ?? (props.label + ' (px)')}
+        <input {...draft.input} aria-label={props.compactLabel !== undefined ? props.label + ' (px)' : undefined}
+          inputMode="numeric" placeholder={props.kind === 'dimension' ? 'Auto' : ''} />
       </label>
       {draft.invalid && <small role="status" id={draft.errorId}>Enter a whole number from {min} to {max}.</small>}
     </div>

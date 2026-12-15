@@ -70,7 +70,9 @@ function SelectedProperties({ block }: { block: Block }) {
           </button>
         </div>
         <div className="editor"
-          onFocusCapture={() => { group.current = nanoid() }}
+          onFocusCapture={event => {
+            if (event.target.matches('input, textarea')) group.current = nanoid()
+          }}
           onBlurCapture={() => { group.current = undefined }}>
           <BlockEditor block={block} group={group} />
         </div>

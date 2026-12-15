@@ -6,6 +6,21 @@ A browser-based visual editor for creating, previewing and saving responsive pag
 
 ![Drag-and-Drop Builder with the block palette on the left, an empty canvas in the center and the Properties panel on the right](docs/images/builder-preview.png)
 
+## Technology overview
+
+| Area | Technology | Role |
+| --- | --- | --- |
+| UI | React 19 and React DOM | Render the editor, preview and error boundaries |
+| Language | TypeScript 7 in strict mode | Type block variants, editing actions and form controls |
+| Development and build | Node.js 24, npm 11, Vite 8 and the React plugin | Install locked dependencies, run the local server and bundle production assets |
+| Routing | React Router DOM 7 | Load the builder on demand and handle unknown routes |
+| State | Redux Toolkit 2 and React Redux 9 | Manage the document, selection, undo and redo through typed hooks and selectors |
+| Drag and drop | @dnd-kit/core and @dnd-kit/utilities | Handle pointer and keyboard input, drop targets and the drag overlay |
+| Validation | Zod 4 | Validate edits and versioned layout documents at runtime |
+| Presentation | CSS, CSS Modules and Lucide React | Style responsive panels, shared components and icons |
+| Persistence | Browser localStorage, File and Blob APIs | Save locally and exchange JSON files without a server |
+| Testing | Vitest 5, jsdom, React Testing Library, user-event and jest-dom | Exercise reducers, validation, accessible controls and editor workflows |
+
 ## Run locally
 
 Use **Node.js 24.15.0** and **npm 11.12.1** to match the verified environment. From the directory containing `package.json`, run
@@ -23,6 +38,7 @@ Open the local URL printed by Vite, usually [http://localhost:5173/builder](http
 
 - **Blocks** — Text, heading, paragraph, image, button, container, columns, divider and spacer.
 - **Editing** — Add blocks from the palette, reorder them, move content between columns and edit properties with live canvas updates. Controls vary by block and include typography, alignment, dimensions, spacing, colors, borders and shadows.
+- **Properties** — Expand or collapse sections for the selected block. Choose **Unlink** to reveal individual corner radii or border widths on images, buttons and containers. Buttons and containers also support independent padding. Choose **Link** to link values again using the top-left corner or top edge. Button padding uses the left and top values for the two axes. Undo restores the previous settings.
 - **Keyboard access** — Focus a palette tile or drag handle, press Space to pick up, use the arrow keys to move and press Space to drop. The workspace scrolls to keep the keyboard drop target visible. Escape cancels. The editor announces positions and provides move buttons in Properties.
 - **History** — Undo and redo additions, edits, deletions and moves.
 - **Preview and recovery** — Preview the layout, retry failed renders and return to the builder from unknown routes.
@@ -47,11 +63,11 @@ The build type-checks the project and writes production assets to `dist/`. Previ
 
 Vitest, React Testing Library and jsdom cover block operations, selectors, undo and redo, property editors, drag interactions, validation, file import and export, browser storage, routing and error recovery.
 
-The last verified run passed **112 tests across 11 files**. V8 measured application TypeScript and TSX files under `src/`, excluding test files and setup.
+The last verified run passed **119 tests across 11 files**. V8 measured application TypeScript and TSX files under `src/`, excluding test files and setup.
 
 | Statements | Branches | Functions | Lines |
 | ---: | ---: | ---: | ---: |
-| 95.14% | 91.04% | 96.28% | 97.49% |
+| 95.12% | 91.47% | 96.08% | 97.47% |
 
 To reproduce the report with the current lockfile, install the matching coverage provider temporarily. Run these commands in a clean checkout.
 
@@ -64,8 +80,6 @@ npm ci
 The final command restores the locked dependencies. Drag tests simulate geometry because jsdom has no layout engine. Before release, check touch dragging, scrolling, focus and screen-reader announcements in a browser.
 
 ## Code guide
-
-React 19 and TypeScript run on Vite 8. React Router handles navigation. Redux Toolkit owns the layout and selection. Zod defines the document schema.
 
 | Location | Responsibility |
 | --- | --- |
@@ -95,5 +109,5 @@ Imports are limited to 2 MiB and 100 blocks. Strict validation rejects unknown p
 
 - **Positioning** — Add relative, absolute, fixed and sticky positioning. Show the relevant edge offsets and stacking order for each mode, with separate settings for desktop, tablet and mobile.
 - **Layers and hierarchy** — Show a collapsible tree of sections, columns and blocks. Keep selection in sync with the canvas so users can locate nested elements, rename layers, reorder siblings and lock or hide blocks.
-- **Grouped properties** — Organize controls into collapsible sections for Content, Layout, Spacing, Typography, Appearance and Interactions. Show only the sections that apply to the selected element and let users reset each group independently.
+- **Property resets** — Let users restore defaults for a single group without affecting the other settings.
 - **Element-specific controls** — Add line height and letter spacing for text, aspect ratio and focal point for images, hover and focus styles for buttons, and independent row and column gaps for layouts.

@@ -8,9 +8,17 @@ const shadows = {
   strong: '0 8px 20px rgb(20 26 51 / 26%)',
 }
 
+export function pixelStyle(value: number | readonly number[]) {
+  return typeof value === 'number' ? value : value.map(px => px + 'px').join(' ')
+}
+
 export function appearanceStyle(value: Appearance): CSSProperties {
   const { borderRadius, borderWidth, borderColor, borderStyle, shadow } = value
-  return { borderRadius, borderWidth, borderColor, borderStyle, boxShadow: shadows[shadow] }
+  return {
+    borderRadius: pixelStyle(borderRadius),
+    borderWidth: pixelStyle(borderWidth),
+    borderColor, borderStyle, boxShadow: shadows[shadow],
+  }
 }
 
 const weights = { regular: 400, medium: 500, semibold: 600, bold: 700 }

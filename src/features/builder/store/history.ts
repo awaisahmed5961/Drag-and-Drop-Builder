@@ -44,7 +44,9 @@ export function reduceDocument(state: DocumentState | undefined, action: Unknown
   // Only property updates can share an edit group, so block order is stable.
   const original = past.at(-1)
   if (continuing && original && original.blocks.every((block, index) =>
-    block === next.blocks[index] || shallowEqual(block.props, next.blocks[index].props)
+    block === next.blocks[index] || Object.entries(block.props).every(([key, value]) =>
+      shallowEqual(value, Reflect.get(next.blocks[index].props, key))
+    )
   )) {
     return { layout: original, past: past.slice(0, -1), future: [], editGroup: null }
   }

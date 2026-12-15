@@ -1,4 +1,4 @@
-import { appearanceStyle, fontStyle } from '../utils/blockStyles'
+import { appearanceStyle, fontStyle, pixelStyle } from '../utils/blockStyles'
 import { shallowEqual } from 'react-redux'
 import { memo, useState } from 'react'
 import { Columns } from './Columns'
@@ -12,7 +12,8 @@ function Container({ block, preview }: { block: ContainerBlock; preview: boolean
   const { direction, width, height, padding, backgroundColor } = block.props
   return (
     <span className="container-content" style={{
-      ...appearanceStyle(block.props), flexDirection: direction, width: width ?? '100%', height: height ?? 'auto', padding, backgroundColor,
+      ...appearanceStyle(block.props), flexDirection: direction, width: width ?? '100%', height: height ?? 'auto',
+      padding: pixelStyle(padding), backgroundColor,
     }}>
       {children.length ? children.map(id =>
         <BlockRenderer key={id} id={id} preview={preview} />) : 'Empty container'}
@@ -78,7 +79,7 @@ export const BlockRenderer = memo(function BlockRenderer({ id, preview = false }
       const { backgroundColor, color, align, label, href } = props
       const style = {
         ...appearanceStyle(props), ...fontStyle(props), backgroundColor, color,
-        paddingInline: props.paddingX, paddingBlock: props.paddingY,
+        paddingInline: pixelStyle(props.paddingX), paddingBlock: pixelStyle(props.paddingY),
       }
       return (
         <span className="button-wrapper" style={{ textAlign: align }}>
